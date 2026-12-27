@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  --tinta: #120c0a;
+  --tulang: #f0dfb8;
+  --kain: #e2c68c;
+  --merah: #a5301f;
+  --emas: #e9b03c;
+  --jd: "Alegreya SC", Georgia, serif;
+  --bd: "Alegreya Sans", system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #101d33;
+  color: var(--tulang);
+  font: 500 17px/1.4 var(--bd);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+button {
+  font: 900 20px/1.1 var(--jd);
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
