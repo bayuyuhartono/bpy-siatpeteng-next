@@ -50,6 +50,12 @@ Papan peringkat disimpan di browser itu saja dan mulai kosong lagi setiap ganti 
 
 Durasi, nyawa lawan, dan rumus skor ada di `ACARA` dalam `src/game/config.js`.
 
+## Jumlah permainan (Google Analytics)
+
+Isi `NEXT_PUBLIC_GA_ID` dengan Measurement ID GA4 (`G-XXXXXXXXXX`), di Vercel lewat Settings > Environment Variables atau di `.env.local`, lalu build ulang. Kalau kosong, Google Analytics tidak dimuat.
+
+Setiap permainan mengirim event `main_duel` saat duel mulai, dengan parameter `lawan` dan `mode`. Angkanya ada di GA4 pada Reports > Engagement > Events. Pengunjung dan event butuh internet.
+
 ## Jurus
 
 | Jurus     | Tangan                                  | Mouse dan keyboard |
@@ -84,4 +90,5 @@ src/
 Mulai dari `src/game/config.js` kalau mau menyetel kesulitan. Kepekaan gerakan ada di kelas `PembacaJurus` di `hands.js`.
 
 Mesin game mengubah elemen halaman langsung lewat `id`, bukan lewat state React, supaya 60 gambar per detik tidak memicu render ulang. Kalau mengganti `id` di `screens/game`, ganti juga di `create-game.js`.
+
 # bpy-siatpeteng-next

@@ -1542,6 +1542,7 @@ export function createGame() {
           $("#namaLawan").textContent = NAMA[i]
           hudNyawa()
           main.fase = "duel"
+          hitungMain()
           status("diam", 1.6)
           suara.ramai = true
         },
@@ -1853,7 +1854,18 @@ export function createGame() {
         ? `Kembali ke awal dalam ${Math.max(1, Math.ceil(PERGI_SETELAH - masuk.hilang))}`
         : "Angkat tanganmu ke arah kamera"
   }
+  // Satu permainan dihitung sekali, saat duel pertamanya mulai. Gagal pun tidak boleh mengganggu game.
+  function hitungMain() {
+    if (main.terhitung) return
+    main.terhitung = true
+    // Tidak ada gtag (ID belum diisi atau diblokir): lewati saja
+    window.gtag?.("event", "main_duel", {
+      lawan: NAMA[main.malam],
+      mode: EVENT ? "event" : "cerita",
+    })
+  }
   function siapkanHud() {
+    main.terhitung = false
     for (const j in kartu)
       kartu[j].children[0].textContent =
         masuk.mode === "kamera" ? KARTU[j][0] : SENTUH ? KARTU_SENTUH[j] : KARTU[j][1]
